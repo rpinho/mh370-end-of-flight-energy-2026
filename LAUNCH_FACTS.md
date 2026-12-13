@@ -14,6 +14,7 @@
 - **Regression Tests:** Bare `pytest -v` passes `9/9`.
 - **Pre-Freeze Integrity:** `FREEZE.md` and `data/ncep_20140308_00z.json` (SHA-256 prefix `17a069c6389ca11b`) frozen prior to unblinding.
 - **GitHub Repository:** https://github.com/rpinho/mh370-end-of-flight-energy-2026
+- **Zenodo DOI:** https://doi.org/10.5281/zenodo.25162220 (Record: https://zenodo.org/records/25162220; Concept DOI: `10.5281/zenodo.25162219`)
 
 ## Key Verified Numbers (7th-Arc Cross-Arc Distance)
 Nominal 9M-MRO (`m = 174,700 kg`, dual windmilling Trent 892s + deployed RAT, unpowered $(L/D)_{\max} = 15.89$):

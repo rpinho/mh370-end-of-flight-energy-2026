@@ -1,5 +1,7 @@
 # MH370 End-of-Flight Energy & Flight-Dynamics Bounds (7th Arc)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25162220.svg)](https://doi.org/10.5281/zenodo.25162220)
+
 Independent, pre-registered flight-dynamics and work-energy bounding of post-fuel-exhaustion / post-00:19 UTC cross-arc impact distance from the Inmarsat 7th arc for a Boeing 777-200ER (9M-MRO, Rolls-Royce Trent 892 engines) using real NOAA PSL NCEP/NCAR Reanalysis 1 Southern Indian Ocean winds (`2014-03-08 00:00 UTC`).
 
 > **Scope & Status:** Computational flight-dynamics bounding study. Independent blind `CLEAN_ROOM` referee audit (`REFEREE_R1.md`) returned **`VERDICT: ACCEPT`**. This is **not** externally peer-reviewed and does **not** claim a specific crash location.
@@ -85,4 +87,8 @@ Dual-licensed (see `LICENSE`):
 
 ## Citation
 
-See `CITATION.cff`.
+If you use this software, data, or analysis, please cite:
+
+> Pinho, R. (2026). *MH370 End-of-Flight Energy & Flight-Dynamics Bounds (7th Arc)* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25162220 (Concept DOI: `10.5281/zenodo.25162219`)
+
+See `CITATION.cff` for machine-readable metadata.
