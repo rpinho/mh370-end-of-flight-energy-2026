@@ -1,0 +1,48 @@
+# ASSUMPTIONS.md — Explicit Audit of Every Implicit Assumption (Proof or Counterexample)
+
+Every physical, aerodynamic, meteorological, and numerical assumption in `mh370_end_of_flight_energy` is listed below with either a **mathematical/numerical proof** or a **concrete counterexample**.
+
+---
+
+## A1. Dual Windmilling Rolls-Royce Trent 892 Drag ($\Delta C_{D,\text{wm}}$)
+- **Assumption:** Two windmilling Trent 892 engines ($d_{\text{fan}} = 2.794\,\text{m}$, $2 A_{\text{fan}} = 12.262\,\text{m}^2$) add $\Delta C_{D,\text{wm}} = (2 A_{\text{fan}}/S) C_{D,\text{inlet}} \approx 0.00373$ (range $0.0028\text{–}0.0046$ for $C_{D,\text{inlet}} \in [0.10, 0.16]$), independent of Mach and Reynolds number.
+- **Verification / Proof:** From standard ESDU 81009 / Roskam high-bypass turbofan windmilling correlations, inlet-area-referenced windmilling drag is $0.10\text{–}0.16$ across subsonic glide speeds ($M = 0.35\text{–}0.82$). Together with clean $C_{D0} = 0.0170$ and $e = 0.80$ ($k = 0.04585$), this degrades clean $(L/D)_{\max}$ from $17.91$ to $16.17$ (before RAT) and $15.88$ (with RAT), matching published Boeing 777 dual-engine-out operational glide ratios (~15:1–16:1).
+- **Sensitivity / Counterexample:** If a fan were seized (locked rotor) rather than freely windmilling, $C_{D,\text{inlet}}$ rises to $\sim 0.35\text{–}0.50$ ($\Delta C_{D,\text{wm}} \approx 0.010\text{–}0.014$), collapsing $(L/D)_{\max}$ to $\sim 13.5$. Conversely, if one engine remained at flight idle producing residual thrust, effective $\Delta C_D$ would be lower. Our extreme-ceiling bound tests the lowest plausible windmilling drag ($C_{D,\text{inlet}} = 0.10$), yielding $(L/D)_{\max} = 17.28$ with best-case clean polar.
+
+## A2. Ram Air Turbine (RAT) Deployment Drag ($\Delta C_{D,\text{RAT}}$)
+- **Assumption:** Deployed B777 RAT ($d_{\text{RAT}} = 0.80\,\text{m}$, $A_{\text{RAT}} = 0.503\,\text{m}^2$) adds $\Delta C_{D,\text{RAT}} = (A_{\text{RAT}}/S) C_{D,\text{disk}} \approx 0.00088$ ($C_{D,\text{disk}} \in [0.60, 0.90]$).
+- **Proof:** By actuator-disk momentum theory (Betz/Glauert), a power-extracting turbine operating near optimal induction factor $a \approx 1/3$ has thrust/drag coefficient $C_T = 4a(1-a) \approx 0.89$; adding strut interference and variable-pitch governing at high airspeed places $C_{D,\text{disk}} \in [0.60, 0.90]$. Referenced to $S = 427.8\,\text{m}^2$, $\Delta C_{D,\text{RAT}} \approx 0.0007\text{–}0.0011$, reducing $(L/D)_{\max}$ by only $\sim 2.0\%$ ($\sim 2\,\text{NM}$ from FL350). Thus RAT drag uncertainty is second-order compared to windmilling engine drag and wind profile.
+
+## A3. Parabolic Drag Polar + Lock 4th-Power Wave Drag
+- **Assumption:** $C_D(C_L, M) = C_{D0,\text{total}} + k C_L^2 + 20\max(0, M - M_{\text{crit}})^4$.
+- **Proof (subsonic optimality):** At best-glide speed ($M \approx 0.55\text{–}0.72$, well below $M_{\text{crit}} \approx 0.75$), wave drag is identically zero, and the parabolic polar is exact near $C_{L,\text{bg}} \approx 0.69$.
+- **Counterexample (transonic dive):** During a steep spiral dive exceeding $M > 0.92$, shock-induced separation and transonic buffet cause drag to rise steeper than Lock's 4th-power law and shift the aerodynamic center aft (Mach tuck). This would *further shorten* spiral-dive cross-arc distance (making our spiral-dive distance conservative/upper-bounding).
+
+## A4. Work-Energy Strict Upper Bound Theorem
+- **Assumption:** In still air, no unpowered trajectory from $(h_0, V_0)$ to sea level ($h_f = 0, V_f \ge V_{\text{stall}}(0)$) can exceed $R_{\text{strict}} = (L/D)_{\max}\left(h_0 + \frac{V_0^2 - V_{\text{stall}}(0)^2}{2g}\right)$.
+- **Mathematical Proof:** Exact mechanical energy balance gives $dE_s = dh + \frac{V}{g} dV = -\frac{D}{mg} ds_{\text{air}}$. Since $D = \frac{1}{2}\rho V^2 S (C_{D0} + k C_L^2) \ge 2\sqrt{C_{D0} k}\, L = L / (L/D)_{\max}$ by AM-GM at every instant,
+  $$ds_{\text{air}} = \frac{mg}{D}(-dE_s) \le (L/D)_{\max} \frac{mg}{L}(-dE_s) = \frac{(L/D)_{\max}}{n}(-dE_s).$$
+  For any quasi-steady glide with $n \ge \cos\gamma \approx 1$, $dx_{\text{air}} = \cos\gamma\, ds_{\text{air}} \le (L/D)_{\max}(-dE_s)$. Integrating from $E_{s,0}$ to $E_{s,f} \ge V_{\text{stall}}(0)^2/(2g)$ yields $R_{\text{air}} \le R_{\text{strict}}$.
+- **Numerical Verification:** Across 2,000 planted trajectories + 2,000 scrambled null controls (4,000 trajectories total), `violation_rate == 0.0` (0 / 4,000 violations).
+- **Concrete Counterexample (if dynamic soaring / non-steady wind shear is present):** In strong *vertical wind shear* ($du_w/dh \neq 0$), air-relative specific energy is NOT conserved because of the $-w_{\parallel}\cos\gamma$ inertial term; an aircraft descending through a decreasing tailwind loses airspeed (negative shear energy) while descending into an increasing tailwind gains airspeed. Our Model A and Model B explicitly integrate the exact vertical wind-shear inertial terms ($w_{\parallel}, w_{\perp}$), and Model C's `wind_assisted_upper_bound` bounds the wind drift conservatively using $\max_h W_{\text{cross}}(h) \cdot t_{\max}$.
+
+## A5. Structural $V_{\text{mo}}/M_{\text{mo}}$ and Breakup Limits
+- **Assumption:** Operating limits are $V_{\text{mo}} = 330\,\text{kt CAS}$, $M_{\text{mo}} = 0.87$; structural breakup occurs when $q > q_{\text{ult}} = 29,645\,\text{Pa}$ ($\approx 428\,\text{kt EAS}$), $M > 0.98$, or $n \notin [-1.5, +3.75]\,g$.
+- **Proof / Counterexample:** Pilot-controlled `optimal_glide` and `rat_only_glide` operate at $220\text{–}270\,\text{kt CAS}$ ($M < 0.78$, $n \approx 1.0\,g$), never approaching $V_{\text{mo}}/M_{\text{mo}}$ (0% exceedance). By contrast, uncontrolled `spiral_dive` trajectories routinely exceed $V_{\text{mo}}/M_{\text{mo}}$ and reach $q > q_{\text{ult}}$ or $M > 0.98$ above sea level. If airframe breakup occurs at altitude $h_{\text{breakup}} > 0$, ballistic debris falls almost vertically (high $C_D/m$), *reducing* cross-arc distance relative to an intact dive. We report intact-airframe distance (strictly conservative upper bound) AND flag breakup altitude/rate.
+
+## A6. Autopilot Disconnect & Bare-Airframe Spiral Bank Divergence
+- **Assumption:** After total electrical/hydraulic loss (autopilot disconnect, yaw damper unpowered), bare-airframe lateral-directional dynamics have $C_{l_r} C_{n_\beta} > C_{l_\beta} C_{n_r}$, producing natural spiral divergence ($\lambda_{\text{spiral}} > 0$).
+- **Counterexample (found during development — Bug #2):** If yaw damping remains artificially high ($C_{n_r} = -0.22$, yaw-damper-ON) and $C_{l_r} = 0.18$, then $\lambda_{\text{spiral}} \approx +0.0025\,\text{s}^{-1}$ is overwhelmed by the descending kinematic term $+r\cos\phi\tan\gamma \approx -0.0033\,\text{s}^{-1}$ ($\gamma < 0$), stabilizing the bank angle at $\phi_0 = 3^\circ$! With realistic bare-airframe yaw-damper-OFF $C_{n_r} = -0.14$ and $C_{l_r} = 0.26$, Model B diverges naturally from $3^\circ$ to $> 54^\circ$ without any prescribed $\phi(t)$ (verified in `tests/test_physics_and_models.py::test_bug2_model_b_bare_airframe_spiral_divergence`).
+
+## A7. Regime Ordering Assumption (`spiral_dive < unpowered_phugoid < rat_only_glide <= optimal_glide`)
+- **Counterexample (discovered in Gate G2 Swarm-the-Nulls!):** The naive ordering `unpowered_phugoid < rat_only_glide` is **FALSE** on 25.2% of random synthetic initial states (`ordering_rate = 0.748` in Gate G2)!
+- **Proof of Counterexample:** When an aircraft starts at high altitude ($h_0 \ge 11\,\text{km}$) and relatively slow Mach ($M_0 \approx 0.70$, heavy mass), its initial cruise trim lift coefficient $C_{L,\text{trim}} \approx 0.68$ is ALREADY near $C_{L,\text{bg}}$. A strictly wings-level ($\phi = 0$) fixed-trim phugoid therefore oscillates around $(L/D)_{\max}$ and **out-glides** an operational `rat_only_glide` flown at a faster relight CAS (e.g. $265\,\text{kt CAS}$). Locked as a permanent pytest regression in `test_counterexample_phugoid_can_exceed_fast_rat_glide_at_high_cl_trim`.
+- **What DOES hold universally (100% / 100%):** `spiral_dive < unpowered_phugoid <= optimal_glide` AND `spiral_dive < rat_only_glide <= optimal_glide`.
+
+## A8. Atmosphere & NCEP Reanalysis Grid Resolution (2.5° × 2.5°, 6-hourly)
+- **Assumption:** NCEP/NCAR Reanalysis 1 (`2014-03-08 00:00 UTC`, 2.5° horizontal grid, 11 levels 1000–150 hPa) represents the actual Southern Indian Ocean wind and temperature profiles at 00:19 UTC.
+- **Limitation / Counterexample:** Mesoscale jet-streak cores (narrower than 2.5° $\approx 230\,\text{km}$) can exceed 2.5° grid-mean winds by $10\text{–}20\,\text{kt}$ locally at 250 hPa. However, a glide from FL350 to sea level spends only ~25% of its time above 25,000 ft; a +15 kt jet-streak anomaly restricted to 250–300 hPa adds only $\sim 1.5\text{–}2.5\,\text{NM}$ to total cross-arc range. We explicitly disclose this in `GRIEF.md`.
+
+## A9. Flat-Earth Local Tangent Plane & Fixed 7th-Arc Azimuth
+- **Assumption:** Over a $\sim 100\text{–}140\,\text{NM}$ ($185\text{–}260\,\text{km}$) glide, integrating in a local East-North-Up tangent plane with fixed outward 7th-arc normal azimuth introduces negligible curvature error.
+- **Proof:** The 7th arc has radius of curvature $R_{\text{arc}} \approx 2,600\,\text{NM}$ ($4,800\,\text{km}$ on the Earth sphere). For a lateral cross-track displacement $y_\perp \le 20\,\text{NM}$, the sagitta error against the curved arc is $y_\perp^2 / (2 R_{\text{arc}}) \le 400 / 5200 \approx 0.08\,\text{NM}$ ($< 0.1\%$), and Earth-radius gravity variation $g(h)/g_0 = (R_E/(R_E+h))^2$ at $11\,\text{km}$ is $-0.34\%$ (which would increase range by $< 0.35\,\text{NM}$, negligible).

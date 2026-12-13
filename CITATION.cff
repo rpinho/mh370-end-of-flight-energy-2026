@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, data, or analysis, please cite it as below."
+title: "MH370 End-of-Flight Energy & Flight-Dynamics Bounds (7th Arc)"
+type: software
+authors:
+  - family-names: Pinho
+    given-names: Ricardo
+    orcid: "https://orcid.org/0009-0006-2744-2599"
+date-released: "2026-12-13"
+version: "1.0.0"
+repository-code: "https://github.com/rpinho/mh370-end-of-flight-energy-2026"
+license: MIT
+abstract: >-
+  Pre-registered, three-model flight-dynamics and work-energy bounding study of
+  post-fuel-exhaustion / post-00:19 UTC cross-arc impact distance from the
+  Inmarsat 7th arc for Boeing 777-200ER 9M-MRO using NOAA PSL NCEP/NCAR
+  Reanalysis 1 Southern Indian Ocean winds (2014-03-08 00:00 UTC). Directed by
+  Ricardo Pinho; analysis and independent blind CLEAN_ROOM refereeing performed
+  by AI agents; numbers reproduced bit-for-bit from a fresh clone. Not
+  externally peer-reviewed.
+keywords:
+  - MH370
+  - flight dynamics
+  - Boeing 777-200ER
+  - work-energy theorem
+  - 7th arc
+  - NCEP reanalysis

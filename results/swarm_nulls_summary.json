@@ -1,0 +1,40 @@
+{
+  "elapsed_s": 489.39,
+  "n_planted_trajectories": 2000,
+  "n_scrambled_nulls": 2000,
+  "n_wind_coherence_pairs": 500,
+  "gate_g1": {
+    "pass": true,
+    "exact_analytic_nm": 83.9729,
+    "model_a_nm": 84.0141,
+    "model_b_nm": 84.003,
+    "model_c_nm": 83.8321,
+    "err_c_vs_analytic_pct": 0.1677,
+    "err_a_vs_c_pct": 0.2171,
+    "err_b_vs_a_pct": 0.0132,
+    "energy_res_a": 3.6097318967637276e-11,
+    "energy_res_b": 7.080821312233915e-15
+  },
+  "gate_g2": {
+    "pass": false,
+    "ordering_rate": 0.748,
+    "median_rel_err_opt_pct": 1.875,
+    "median_rel_err_rat_pct": 0.3991,
+    "max_energy_res": 2.258022713735044e-06,
+    "planted_ub_violations": 0,
+    "phugoid_period_obs_s": 89.33,
+    "phugoid_period_lanchester_s": 89.83,
+    "phugoid_rel_err_pct": 0.55,
+    "spiral_divergence_success": "20/20"
+  },
+  "gate_g3": {
+    "pass": true,
+    "scrambled_ub_violations": 0,
+    "violation_rate": 0.0,
+    "coherent_tailwind_median_nm": 123.77,
+    "scrambled_wind_median_nm": 102.81,
+    "ks_stat": 0.766,
+    "ks_pvalue": 1.591030196996983e-144
+  },
+  "all_gates_passed": false
+}

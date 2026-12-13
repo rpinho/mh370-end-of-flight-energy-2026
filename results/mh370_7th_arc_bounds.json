@@ -1,0 +1,451 @@
+{
+  "elapsed_s": 176.41,
+  "nominal_aircraft": {
+    "mass_kg": 174700.0,
+    "cd0_clean": 0.017,
+    "delta_cd_wm": 0.00373,
+    "delta_cd_rat": 0.00088,
+    "cd0_total_unpowered": 0.02161,
+    "ld_max_unpowered": 15.89
+  },
+  "deterministic_fl350_still_air": {
+    "spiral_dive": {
+      "model_a_nm": 8.41,
+      "model_b_nm": 15.38,
+      "model_c_nm": 4.67,
+      "model_c_strict_ub_nm": 115.88,
+      "flight_time_a_s": 139.2,
+      "flight_time_b_s": 435.2,
+      "vmo_mmo_exceeded_a": true,
+      "structural_breakup_a": true,
+      "vmo_mmo_exceeded_b": true,
+      "structural_breakup_b": false,
+      "max_bank_b_deg": 57.3,
+      "max_sink_a_fpm": 34055.0
+    },
+    "unpowered_phugoid": {
+      "model_a_nm": 88.79,
+      "model_b_nm": 88.78,
+      "model_c_nm": 88.41,
+      "model_c_strict_ub_nm": 115.88,
+      "flight_time_a_s": 913.3,
+      "flight_time_b_s": 913.3,
+      "vmo_mmo_exceeded_a": false,
+      "structural_breakup_a": false,
+      "vmo_mmo_exceeded_b": false,
+      "structural_breakup_b": false,
+      "max_bank_b_deg": 0.0,
+      "max_sink_a_fpm": 4883.0
+    },
+    "rat_only_glide": {
+      "model_a_nm": 97.24,
+      "model_b_nm": 97.17,
+      "model_c_nm": 97.3,
+      "model_c_strict_ub_nm": 115.88,
+      "flight_time_a_s": 1072.2,
+      "flight_time_b_s": 1071.3,
+      "vmo_mmo_exceeded_a": false,
+      "structural_breakup_a": false,
+      "vmo_mmo_exceeded_b": false,
+      "structural_breakup_b": false,
+      "max_bank_b_deg": 0.0,
+      "max_sink_a_fpm": 8625.0
+    },
+    "optimal_glide": {
+      "model_a_nm": 111.33,
+      "model_b_nm": 111.24,
+      "model_c_nm": 112.83,
+      "model_c_strict_ub_nm": 115.88,
+      "flight_time_a_s": 1567.4,
+      "flight_time_b_s": 1563.5,
+      "vmo_mmo_exceeded_a": false,
+      "structural_breakup_a": false,
+      "vmo_mmo_exceeded_b": false,
+      "structural_breakup_b": false,
+      "max_bank_b_deg": 0.0,
+      "max_sink_a_fpm": 13949.0
+    }
+  },
+  "deterministic_fl350_ncep_by_lat": {
+    "-20S_102.5E": {
+      "spiral_dive": {
+        "model_a_nm": 8.91,
+        "model_b_nm": 14.42,
+        "model_c_nm": 4.9,
+        "wind_ub_nm": 126.59
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 86.64,
+        "model_b_nm": 86.63,
+        "model_c_nm": 83.49,
+        "wind_ub_nm": 129.45
+      },
+      "rat_only_glide": {
+        "model_a_nm": 100.32,
+        "model_b_nm": 100.13,
+        "model_c_nm": 97.88,
+        "wind_ub_nm": 130.81
+      },
+      "optimal_glide": {
+        "model_a_nm": 113.62,
+        "model_b_nm": 113.67,
+        "model_c_nm": 113.51,
+        "wind_ub_nm": 134.51
+      }
+    },
+    "-25S_99.5E": {
+      "spiral_dive": {
+        "model_a_nm": 8.93,
+        "model_b_nm": 15.2,
+        "model_c_nm": 5.24,
+        "wind_ub_nm": 123.74
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 87.0,
+        "model_b_nm": 87.0,
+        "model_c_nm": 84.55,
+        "wind_ub_nm": 125.73
+      },
+      "rat_only_glide": {
+        "model_a_nm": 100.69,
+        "model_b_nm": 100.5,
+        "model_c_nm": 98.89,
+        "wind_ub_nm": 126.66
+      },
+      "optimal_glide": {
+        "model_a_nm": 114.58,
+        "model_b_nm": 114.63,
+        "model_c_nm": 114.91,
+        "wind_ub_nm": 129.31
+      }
+    },
+    "-30S_96.0E": {
+      "spiral_dive": {
+        "model_a_nm": 9.78,
+        "model_b_nm": 17.46,
+        "model_c_nm": 6.18,
+        "wind_ub_nm": 133.66
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 92.0,
+        "model_b_nm": 92.05,
+        "model_c_nm": 87.34,
+        "wind_ub_nm": 138.96
+      },
+      "rat_only_glide": {
+        "model_a_nm": 105.78,
+        "model_b_nm": 105.73,
+        "model_c_nm": 101.73,
+        "wind_ub_nm": 141.28
+      },
+      "optimal_glide": {
+        "model_a_nm": 120.85,
+        "model_b_nm": 120.94,
+        "model_c_nm": 119.43,
+        "wind_ub_nm": 148.32
+      }
+    },
+    "-34S_92.5E": {
+      "spiral_dive": {
+        "model_a_nm": 9.14,
+        "model_b_nm": 16.37,
+        "model_c_nm": 5.31,
+        "wind_ub_nm": 124.68
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 88.23,
+        "model_b_nm": 88.26,
+        "model_c_nm": 86.23,
+        "wind_ub_nm": 127.2
+      },
+      "rat_only_glide": {
+        "model_a_nm": 100.62,
+        "model_b_nm": 100.47,
+        "model_c_nm": 99.22,
+        "wind_ub_nm": 128.24
+      },
+      "optimal_glide": {
+        "model_a_nm": 115.02,
+        "model_b_nm": 115.08,
+        "model_c_nm": 115.69,
+        "wind_ub_nm": 131.76
+      }
+    },
+    "-38S_88.5E": {
+      "spiral_dive": {
+        "model_a_nm": 9.02,
+        "model_b_nm": 16.95,
+        "model_c_nm": 5.8,
+        "wind_ub_nm": 122.23
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 88.77,
+        "model_b_nm": 88.8,
+        "model_c_nm": 88.03,
+        "wind_ub_nm": 124.0
+      },
+      "rat_only_glide": {
+        "model_a_nm": 100.84,
+        "model_b_nm": 100.72,
+        "model_c_nm": 100.68,
+        "wind_ub_nm": 124.7
+      },
+      "optimal_glide": {
+        "model_a_nm": 116.04,
+        "model_b_nm": 116.09,
+        "model_c_nm": 117.7,
+        "wind_ub_nm": 127.29
+      }
+    },
+    "-40S_86.0E": {
+      "spiral_dive": {
+        "model_a_nm": 8.99,
+        "model_b_nm": 16.88,
+        "model_c_nm": 5.67,
+        "wind_ub_nm": 121.96
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 88.58,
+        "model_b_nm": 88.61,
+        "model_c_nm": 87.97,
+        "wind_ub_nm": 123.67
+      },
+      "rat_only_glide": {
+        "model_a_nm": 100.41,
+        "model_b_nm": 100.31,
+        "model_c_nm": 100.37,
+        "wind_ub_nm": 124.33
+      },
+      "optimal_glide": {
+        "model_a_nm": 115.57,
+        "model_b_nm": 115.63,
+        "model_c_nm": 117.33,
+        "wind_ub_nm": 126.9
+      }
+    }
+  },
+  "extreme_ceiling_fl400_best_polar": {
+    "ld_max_best_polar": 17.33,
+    "still_air_model_a_nm": 137.92,
+    "still_air_strict_ub_nm": 141.76,
+    "ncep_30S_model_a_nm": 150.06,
+    "ncep_30S_model_b_nm": 149.93,
+    "ncep_30S_model_c_nm": 147.35,
+    "ncep_30S_wind_strict_ub_nm": 183.51,
+    "flight_time_s": 1900.5
+  },
+  "high_descent_rate_0019_entries": {
+    "FL300_5000fpm": {
+      "spiral_dive": {
+        "model_a_nm": 2.21,
+        "flight_time_s": 74.4,
+        "structural_breakup": true
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 66.25,
+        "flight_time_s": 619.5,
+        "structural_breakup": false
+      },
+      "optimal_glide": {
+        "model_a_nm": 99.23,
+        "flight_time_s": 1428.4,
+        "structural_breakup": false
+      }
+    },
+    "FL250_10000fpm": {
+      "spiral_dive": {
+        "model_a_nm": 2.29,
+        "flight_time_s": 63.2,
+        "structural_breakup": true
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 46.76,
+        "flight_time_s": 411.8,
+        "structural_breakup": false
+      },
+      "optimal_glide": {
+        "model_a_nm": 83.08,
+        "flight_time_s": 1236.8,
+        "structural_breakup": false
+      }
+    },
+    "FL200_14000fpm": {
+      "spiral_dive": {
+        "model_a_nm": 3.59,
+        "flight_time_s": 52.2,
+        "structural_breakup": true
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 31.49,
+        "flight_time_s": 262.3,
+        "structural_breakup": false
+      },
+      "optimal_glide": {
+        "model_a_nm": 66.59,
+        "flight_time_s": 1017.7,
+        "structural_breakup": false
+      }
+    },
+    "FL150_15000fpm": {
+      "spiral_dive": {
+        "model_a_nm": 4.43,
+        "flight_time_s": 42.9,
+        "structural_breakup": true
+      },
+      "unpowered_phugoid": {
+        "model_a_nm": 20.64,
+        "flight_time_s": 162.5,
+        "structural_breakup": true
+      },
+      "optimal_glide": {
+        "model_a_nm": 51.56,
+        "flight_time_s": 799.1,
+        "structural_breakup": true
+      }
+    }
+  },
+  "mc_envelope_model_c_ncep": {
+    "spiral_dive": {
+      "n_draws": 2000,
+      "cross_arc": {
+        "p05_nm": 2.15,
+        "p50_nm": 4.51,
+        "p95_nm": 5.99,
+        "p99_nm": 6.68,
+        "max_nm": 7.22,
+        "min_nm": 1.08
+      },
+      "air_range": {
+        "p05_nm": 7.45,
+        "p50_nm": 29.03,
+        "p95_nm": 48.91,
+        "p99_nm": 53.17,
+        "max_nm": 56.43,
+        "min_nm": 1.16
+      },
+      "strict_still_ub_max_nm": 136.72,
+      "strict_wind_ub_max_nm": 160.92
+    },
+    "unpowered_phugoid": {
+      "n_draws": 2000,
+      "cross_arc": {
+        "p05_nm": 65.73,
+        "p50_nm": 87.02,
+        "p95_nm": 110.98,
+        "p99_nm": 115.31,
+        "max_nm": 120.81,
+        "min_nm": 58.45
+      },
+      "air_range": {
+        "p05_nm": 65.19,
+        "p50_nm": 85.86,
+        "p95_nm": 108.54,
+        "p99_nm": 112.37,
+        "max_nm": 117.81,
+        "min_nm": 59.2
+      },
+      "strict_still_ub_max_nm": 135.7,
+      "strict_wind_ub_max_nm": 164.61
+    },
+    "rat_only_glide": {
+      "n_draws": 2000,
+      "cross_arc": {
+        "p05_nm": 84.13,
+        "p50_nm": 98.42,
+        "p95_nm": 113.35,
+        "p99_nm": 118.22,
+        "max_nm": 124.8,
+        "min_nm": 75.69
+      },
+      "air_range": {
+        "p05_nm": 83.07,
+        "p50_nm": 96.56,
+        "p95_nm": 110.33,
+        "p99_nm": 115.34,
+        "max_nm": 119.05,
+        "min_nm": 75.22
+      },
+      "strict_still_ub_max_nm": 135.04,
+      "strict_wind_ub_max_nm": 165.31
+    },
+    "optimal_glide": {
+      "n_draws": 2000,
+      "cross_arc": {
+        "p05_nm": 102.01,
+        "p50_nm": 115.97,
+        "p95_nm": 131.23,
+        "p99_nm": 135.55,
+        "max_nm": 139.93,
+        "min_nm": 95.06
+      },
+      "air_range": {
+        "p05_nm": 100.61,
+        "p50_nm": 113.2,
+        "p95_nm": 127.04,
+        "p99_nm": 130.56,
+        "max_nm": 133.65,
+        "min_nm": 95.03
+      },
+      "strict_still_ub_max_nm": 136.91,
+      "strict_wind_ub_max_nm": 174.0
+    }
+  },
+  "mc_envelope_model_a_ncep": {
+    "spiral_dive": {
+      "n_draws": 150,
+      "cross_arc": {
+        "p05_nm": 4.83,
+        "p50_nm": 6.97,
+        "p95_nm": 11.66,
+        "p99_nm": 12.25,
+        "max_nm": 13.3,
+        "min_nm": 3.73
+      },
+      "vmo_mmo_exceed_rate": 1.0,
+      "breakup_rate": 1.0,
+      "median_flight_time_s": 122.3
+    },
+    "unpowered_phugoid": {
+      "n_draws": 150,
+      "cross_arc": {
+        "p05_nm": 6.45,
+        "p50_nm": 58.18,
+        "p95_nm": 96.54,
+        "p99_nm": 103.76,
+        "max_nm": 108.17,
+        "min_nm": 2.72
+      },
+      "vmo_mmo_exceed_rate": 0.08,
+      "breakup_rate": 0.0,
+      "median_flight_time_s": 878.9
+    },
+    "rat_only_glide": {
+      "n_draws": 150,
+      "cross_arc": {
+        "p05_nm": 0.33,
+        "p50_nm": 11.91,
+        "p95_nm": 95.73,
+        "p99_nm": 104.43,
+        "max_nm": 116.0,
+        "min_nm": -2.57
+      },
+      "vmo_mmo_exceed_rate": 0.0,
+      "breakup_rate": 0.0,
+      "median_flight_time_s": 1055.3
+    },
+    "optimal_glide": {
+      "n_draws": 150,
+      "cross_arc": {
+        "p05_nm": 100.93,
+        "p50_nm": 116.07,
+        "p95_nm": 131.45,
+        "p99_nm": 133.82,
+        "max_nm": 136.79,
+        "min_nm": 95.71
+      },
+      "vmo_mmo_exceed_rate": 0.0,
+      "breakup_rate": 0.0,
+      "median_flight_time_s": 1591.7
+    }
+  }
+}
